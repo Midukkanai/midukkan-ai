@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>MIDUKKAN AI</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#0c2038;--line:#244360;--blue:#35b7ff;--muted:#aec2d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#194b76,#071426 52%);color:#f5f9ff;font-family:system-ui,"Noto Sans Malayalam",sans-serif;min-height:100vh}
+main{max-width:850px;margin:auto;padding:18px 14px 30px}.head{text-align:center;padding:20px 8px}.logo{margin:auto auto 10px;width:66px;height:66px;border-radius:22px;background:linear-gradient(135deg,#28b6ff,#183a68);display:grid;place-items:center;font-size:34px}
+h1{margin:0;color:#7bd4ff;font-size:clamp(28px,6vw,40px)}.tag{color:var(--muted);margin:6px 0 0}.pill{display:inline-block;margin-top:12px;border:1px solid var(--line);border-radius:30px;padding:5px 10px;font-size:12px;color:#b9d9ef}
+.panel{background:#0b1d32;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 18px 55px #0005}.intro{font-weight:700;font-size:18px;margin:2px 0 5px}.hint{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.actions button{background:#102b47;border:1px solid #294d6d;color:#eef8ff;padding:12px;border-radius:13px;text-align:left;font:inherit}
+.chat{height:min(48vh,440px);min-height:260px;overflow:auto;background:#061426;border:1px solid var(--line);border-radius:15px;padding:12px;margin:12px 0}
+.msg{white-space:pre-wrap;line-height:1.55;font-size:14px;padding:10px 12px;border-radius:13px;margin:8px 0;max-width:90%}.bot{background:#112e4a;border:1px solid #234969}.user{background:#15578a;margin-left:auto}
+form{display:flex;gap:8px}input{min-width:0;flex:1;background:#061426;color:white;border:1px solid #315675;border-radius:12px;padding:13px;font:inherit}
+button.send{border:0;border-radius:12px;padding:0 17px;background:linear-gradient(135deg,#27b5ff,#1764b8);color:white;font-weight:700}
+button:disabled{opacity:.55}.fine{font-size:11px;color:#8fa8c1;line-height:1.5;margin:10px 2px 0}footer{text-align:center;color:#7891ab;font-size:12px;padding:18px}
+@media(max-width:480px){main{padding:10px}.panel{padding:12px}.actions{grid-template-columns:1fr 1fr}.msg{max-width:96%}}
+</style></head><body><main>
+<header class="head"><div class="logo">✦</div><h1>MIDUKKAN AI</h1><p class="tag">മലയാളിയുടെ സ്വന്തം AI സഹായി</p><span class="pill">Public beta · പൊതുജന പരീക്ഷണ പതിപ്പ്</span></header>
+<section class="panel">
+<p class="intro">നമസ്കാരം! 👋</p><p class="hint">ചോദിക്കൂ, പഠിക്കൂ, ആശയങ്ങൾ സൃഷ്ടിക്കൂ. മലയാളത്തിലും ഇംഗ്ലീഷിലും സംസാരിക്കാം.</p>
+<div class="actions">
+<button data-prompt="ഈ ഉൽപ്പന്നത്തിന് ആകർഷകമായ പരസ്യ വിവരണം തയ്യാറാക്കൂ.">🛍️ ഉൽപ്പന്ന വിവരണം</button>
+<button data-prompt="ഒരു പുതിയ ബിസിനസ് ആശയം നിർദേശിക്കൂ.">💡 ആശയങ്ങൾ</button>
+<button data-prompt="ഈ വിഷയം ലളിതമായ മലയാളത്തിൽ പഠിപ്പിക്കൂ.">📚 പഠനം</button>
+<button data-prompt="ഒരു മനോഹരമായ AI ചിത്രം സൃഷ്ടിക്കാൻ prompt തയ്യാറാക്കൂ.">🎨 ചിത്രം prompt</button>
+</div>
+<div class="chat" id="chat" aria-live="polite"><div class="msg bot">ഞാൻ മിടുക്കൻ AI. എന്താണ് സഹായം വേണ്ടത്?\n\nപൊതു പരീക്ഷണ പതിപ്പാണ്. മറുപടികൾ AI സേവനത്തിന്റെ ലഭ്യതയും ഉപയോഗപരിധിയും അനുസരിച്ചിരിക്കും.</div></div>
+<form id="form"><input id="prompt" maxlength="4000" placeholder="നിങ്ങളുടെ ചോദ്യം എഴുതൂ..." autocomplete="off" required><button class="send" id="send" type="submit">അയയ്ക്കുക</button></form>
+<p class="fine">AI മറുപടികളിൽ തെറ്റുകൾ ഉണ്ടായേക്കാം. പ്രധാനപ്പെട്ട ആരോഗ്യ, നിയമ, സാമ്പത്തിക തീരുമാനങ്ങൾ വിദഗ്ധരുമായി സ്ഥിരീകരിക്കുക. ദുരുപയോഗം തടയാൻ ഉപയോഗപരിധികൾ ബാധകമാണ്.</p>
+</section><footer>© MIDUKKAN AI · Public Beta</footer></main>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('prompt'),sendBtn=document.getElementById('send');
+function bubble(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function send(text){text=text.trim();if(!text)return;bubble(text,'user');input.value='';sendBtn.disabled=true;const wait=bubble('മിടുക്കൻ AI മറുപടി തയ്യാറാക്കുന്നു…','bot');
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const data=await r.json();if(!r.ok)throw new Error(data.error||'സേവനം ഇപ്പോൾ ലഭ്യമല്ല');wait.textContent=data.reply||'മറുപടി ലഭിച്ചില്ല.'}
+catch(e){wait.textContent='ക്ഷമിക്കണം. ഇപ്പോൾ മറുപടി ലഭിച്ചില്ല: '+e.message+' കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.'}
+finally{sendBtn.disabled=false;input.focus()}}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;input.focus()}));
+</script></body></html>
